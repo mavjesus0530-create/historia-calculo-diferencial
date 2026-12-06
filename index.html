@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Un recorrido introductorio por el álgebra y la historia del cálculo diferencial.">
+    <title>El cálculo y la historia del cambio</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="#inicio" aria-label="Ir al inicio">
+            <span class="brand-mark" aria-hidden="true">∂</span>
+            <span>Cuaderno de cálculo</span>
+        </a>
+        <nav aria-label="Navegación principal">
+            <a href="#algebra">Álgebra</a>
+            <a href="#historia">Historia</a>
+            <a href="#limites">Límites</a>
+            <a href="#derivada">Derivada</a>
+            <a href="#formulas">Fórmulas</a>
+            <a href="#fuentes">Fuentes</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-copy">
+                <p class="eyebrow">Una guía para empezar</p>
+                <h1>La historia del cálculo diferencial, <em>paso a paso.</em></h1>
+                <p class="hero-intro">
+                    Antes de estudiar cómo cambian las cosas, repasemos el lenguaje del álgebra.
+                    Después viajaremos desde las ideas de la Antigüedad hasta Newton y Leibniz.
+                </p>
+                <a class="primary-link" href="#algebra">Comenzar la lectura <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-art" aria-label="Representación de una curva y su recta tangente" role="img">
+                <div class="graph">
+                    <span class="graph-label label-y">y</span>
+                    <span class="graph-label label-x">x</span>
+                    <svg viewBox="0 0 360 260" role="presentation" aria-hidden="true">
+                        <path class="axis" d="M30 225H338M55 242V22"/>
+                        <path class="curve" d="M66 210 C110 206 130 188 160 148 S220 72 310 42"/>
+                        <path class="tangent" d="M90 204L278 71"/>
+                        <circle class="point" cx="184" cy="123" r="7"/>
+                    </svg>
+                    <span class="graph-caption">Una curva, una pendiente, una idea.</span>
+                </div>
+                <div class="hero-note"><strong>Pregunta guía</strong><br>¿A qué velocidad cambia algo justo ahora?</div>
+            </div>
+        </section>
+
+        <section class="section" id="algebra">
+            <div class="section-heading">
+                <p class="eyebrow">01 · Preparar el terreno</p>
+                <h2>Un poco de álgebra primero</h2>
+                <p>El álgebra usa letras y operaciones para describir cantidades y relaciones. Estas palabras aparecen una y otra vez al estudiar cálculo.</p>
+            </div>
+            <div class="concept-grid">
+                <article class="concept-card">
+                    <span class="card-number">A</span>
+                    <h3>Variable</h3>
+                    <p>Una letra que representa un número que puede cambiar.</p>
+                    <div class="math-example"><span class="math-label">Ejemplo</span><code>x + 3</code></div>
+                </article>
+                <article class="concept-card">
+                    <span class="card-number">B</span>
+                    <h3>Expresión</h3>
+                    <p>Una combinación de números, variables y operaciones. No tiene signo de igualdad.</p>
+                    <div class="math-example"><span class="math-label">Ejemplo</span><code>2x + 5</code></div>
+                </article>
+                <article class="concept-card">
+                    <span class="card-number">C</span>
+                    <h3>Ecuación</h3>
+                    <p>Una igualdad que podemos resolver para encontrar un valor desconocido.</p>
+                    <div class="math-example"><span class="math-label">Ejemplo</span><code>2x + 5 = 11 → x = 3</code></div>
+                </article>
+                <article class="concept-card">
+                    <span class="card-number">D</span>
+                    <h3>Función</h3>
+                    <p>Una regla que asigna a cada entrada <i>x</i> una salida. Se puede imaginar como una máquina.</p>
+                    <div class="math-example"><span class="math-label">Ejemplo</span><code>f(x) = x²</code></div>
+                </article>
+            </div>
+
+            <aside class="note">
+                <span class="note-icon" aria-hidden="true">i</span>
+                <p><strong>Reglas útiles:</strong> en <code>3x²</code>, el 3 es el coeficiente y el 2 es el exponente. Además, <code>x · x = x²</code> y <code>(x + h)² = x² + 2xh + h²</code>.</p>
+            </aside>
+        </section>
+
+        <section class="section history-section" id="historia">
+            <div class="section-heading">
+                <p class="eyebrow">02 · Una idea que maduró durante siglos</p>
+                <h2>El camino hacia el cálculo</h2>
+                <p>No apareció de golpe ni fue obra de una sola persona: generaciones de matemáticos aportaron herramientas para estudiar áreas, tangentes y movimiento.</p>
+            </div>
+            <div class="timeline">
+                <article class="timeline-item">
+                    <span class="timeline-date">Siglo IV a. C.</span>
+                    <div>
+                        <h3>El método de agotamiento</h3>
+                        <p>Eudoxo desarrolló un método para aproximar áreas usando figuras cada vez más ajustadas. Más tarde, Arquímedes lo empleó en problemas de áreas y volúmenes. Estas ideas anticiparon preguntas que hoy resuelve el cálculo integral.</p>
+                    </div>
+                </article>
+                <article class="timeline-item">
+                    <span class="timeline-date">Siglos XVI–XVII</span>
+                    <div>
+                        <h3>Curvas, tangentes y extremos</h3>
+                        <p>Cavalieri estudió áreas mediante “indivisibles”; Fermat desarrolló métodos para hallar tangentes y máximos o mínimos; y Barrow conectó problemas de tangentes con problemas de áreas.</p>
+                    </div>
+                </article>
+                <article class="timeline-item">
+                    <span class="timeline-date">1660–1680</span>
+                    <div>
+                        <h3>Newton y las fluxiones</h3>
+                        <p>Isaac Newton desarrolló ideas de cálculo al estudiar cantidades que fluyen con el tiempo. Llamó fluxiones a sus velocidades de cambio y las aplicó a problemas de movimiento y curvas.</p>
+                    </div>
+                </article>
+                <article class="timeline-item">
+                    <span class="timeline-date">1675–1686</span>
+                    <div>
+                        <h3>Leibniz y una notación duradera</h3>
+                        <p>Gottfried Wilhelm Leibniz desarrolló de manera independiente su enfoque. Introdujo símbolos como <code>dy/dx</code> y <code>∫</code>, que hicieron más fácil expresar y manipular las ideas del cálculo. Publicó trabajos sobre el cálculo diferencial en 1684.</p>
+                    </div>
+                </article>
+                <article class="timeline-item">
+                    <span class="timeline-date">Siglo XVIII en adelante</span>
+                    <div>
+                        <h3>Expansión y rigor</h3>
+                        <p>Los hermanos Bernoulli y Euler ampliaron las técnicas del cálculo. En el siglo XIX, Cauchy contribuyó a establecer fundamentos más rigurosos para conceptos como límite y continuidad.</p>
+                    </div>
+                </article>
+            </div>
+            <p class="history-note"><strong>Una precisión histórica:</strong> Newton y Leibniz llegaron al cálculo de forma independiente, apoyándose en el trabajo de predecesores. La notación que usamos hoy se debe en gran parte a Leibniz.</p>
+        </section>
+
+        <section class="section limits-section" id="limites">
+            <div class="section-heading">
+                <p class="eyebrow">03 · Acercarnos a un valor</p>
+                <h2>Qué es un límite y cómo calcularlo</h2>
+                <p>Un límite describe a qué valor se acerca una función cuando <i>x</i> se aproxima a un número. No pregunta necesariamente cuánto vale la función exactamente allí.</p>
+            </div>
+            <div class="limit-definition">
+                <code>lim<sub>x→a</sub> f(x) = L</code>
+                <p>Se lee: “cuando <i>x</i> se acerca a <i>a</i>, <i>f(x)</i> se acerca a <i>L</i>”. La función incluso podría no estar definida en <i>a</i>.</p>
+            </div>
+            <div class="laws-panel">
+                <h3>Leyes básicas de los límites</h3>
+                <p>Si <code>lim f(x) = L</code> y <code>lim g(x) = M</code> cuando <code>x → a</code>, podemos operar con esos límites:</p>
+                <div class="law-grid">
+                    <p><strong>Suma y resta</strong><code>lim (f ± g) = L ± M</code></p>
+                    <p><strong>Constante por función</strong><code>lim (c f) = cL</code></p>
+                    <p><strong>Producto</strong><code>lim (fg) = LM</code></p>
+                    <p><strong>Cociente</strong><code>lim (f/g) = L/M, si M ≠ 0</code></p>
+                    <p><strong>Potencia</strong><code>lim [f(x)]ⁿ = Lⁿ</code></p>
+                    <p><strong>Constante</strong><code>lim c = c</code></p>
+                </div>
+            </div>
+            <h3 class="subheading">Primero intenta sustituir; si aparece 0/0, usa álgebra</h3>
+            <p class="section-intro">La forma <code>0/0</code> se llama indeterminada: no es el resultado. Indica que hay que transformar la expresión para entender su límite.</p>
+            <div class="limit-grid">
+                <article class="limit-card">
+                    <span class="card-number">01 · Sustitución directa</span>
+                    <h3>Cuando la expresión se comporta con continuidad</h3>
+                    <p>Sustituye el valor al que se acerca <i>x</i>.</p>
+                    <div class="worked-math">
+                        <code>lim<sub>x→2</sub> (x² + 1)</code>
+                        <span>= 2² + 1</span>
+                        <strong>= 5</strong>
+                    </div>
+                </article>
+                <article class="limit-card">
+                    <span class="card-number">02 · Factorizar y simplificar</span>
+                    <h3>Si aparece una fracción 0/0</h3>
+                    <p>Factoriza el numerador; cancela solo el factor común, no términos sueltos.</p>
+                    <div class="worked-math">
+                        <code>lim<sub>x→2</sub> (x² − 4)/(x − 2)</code>
+                        <span>= lim (x − 2)(x + 2)/(x − 2)</span>
+                        <strong>= 2 + 2 = 4</strong>
+                    </div>
+                </article>
+                <article class="limit-card">
+                    <span class="card-number">03 · Usar el conjugado</span>
+                    <h3>Cuando hay raíces que se restan</h3>
+                    <p>Multiplica arriba y abajo por el conjugado para eliminar la resta de raíces.</p>
+                    <div class="worked-math">
+                        <code>lim<sub>x→0</sub> (√(x + 4) − 2)/x</code>
+                        <span>= lim 1/(√(x + 4) + 2)</span>
+                        <strong>= 1/4</strong>
+                    </div>
+                </article>
+                <article class="limit-card">
+                    <span class="card-number">04 · Combinar fracciones</span>
+                    <h3>Si hay una resta de fracciones</h3>
+                    <p>Encuentra un denominador común y simplifica antes de sustituir.</p>
+                    <div class="worked-math">
+                        <code>lim<sub>x→1</sub> (1/x − 1)/(x − 1)</code>
+                        <span>= lim ((1 − x)/x)/(x − 1)</span>
+                        <strong>= lim (−1/x) = −1</strong>
+                    </div>
+                </article>
+            </div>
+            <aside class="note">
+                <span class="note-icon" aria-hidden="true">!</span>
+                <p><strong>La regla de oro del álgebra:</strong> solo se cancelan factores que multiplican a toda la expresión. En <code>(x² − 4)/(x − 2)</code> se factoriza <code>x² − 4 = (x − 2)(x + 2)</code>; no se “borra” una <code>x</code> a través de una suma o resta.</p>
+            </aside>
+        </section>
+
+        <section class="section derivative-section" id="derivada">
+            <div class="section-heading">
+                <p class="eyebrow">04 · La idea central</p>
+                <h2>¿Qué nos dice una derivada?</h2>
+                <p>La derivada mide cómo cambia una función en un punto. Geométricamente, es la pendiente de la recta que toca la curva en ese punto; en movimiento, puede representar la velocidad instantánea.</p>
+            </div>
+            <div class="formula-panel">
+                <div>
+                    <span class="math-label">Definición mediante un límite</span>
+                    <p class="large-formula"><code>f′(x) = lim<sub>h→0</sub> [f(x + h) − f(x)] / h</code></p>
+                    <p class="formula-explanation">Comparamos el cambio de salida con el pequeño cambio de entrada <i>h</i>, y hacemos que ese cambio se acerque a cero.</p>
+                </div>
+                <div class="formula-badge" aria-hidden="true">Δy<br><span>—</span><br>Δx</div>
+            </div>
+
+            <div class="worked-example">
+                <div class="example-copy">
+                    <p class="eyebrow">Un ejemplo guiado</p>
+                    <h3>Derivemos <code>f(x) = x²</code></h3>
+                    <ol class="steps">
+                        <li>Sustituimos en la definición: <code>[(x + h)² − x²] / h</code>.</li>
+                        <li>Expandimos: <code>[x² + 2xh + h² − x²] / h</code>.</li>
+                        <li>Simplificamos y reducimos: <code>2x + h</code>.</li>
+                        <li>Cuando <code>h → 0</code>, queda <code>f′(x) = 2x</code>.</li>
+                    </ol>
+                    <p>Por ejemplo, en <code>x = 3</code>, la pendiente instantánea es <code>f′(3) = 6</code>.</p>
+                </div>
+                <form class="calculator" id="derivative-form">
+                    <label for="x-value">Prueba otro valor de <i>x</i></label>
+                    <div class="input-row">
+                        <span aria-hidden="true">x =</span>
+                        <input id="x-value" name="x" type="number" step="any" value="3" required>
+                        <button type="submit">Calcular</button>
+                    </div>
+                    <output id="derivative-result" for="x-value" aria-live="polite">Si x = 3, entonces f′(x) = 6.</output>
+                    <p class="calculator-hint">Para esta función, la regla es f′(x) = 2x.</p>
+                </form>
+            </div>
+
+            <div class="rules-heading" id="formulas">
+                <p class="eyebrow">05 · Caja de herramientas</p>
+                <h2>Fórmulas de derivación más usadas</h2>
+                <p>En las fórmulas, <code>u</code> y <code>v</code> representan funciones de <i>x</i>; <code>c</code> y <code>n</code> son constantes. Para derivar una composición, usa la regla de la cadena.</p>
+            </div>
+
+            <div class="rule-group">
+                <h3>Reglas algebraicas</h3>
+                <div class="rule-grid">
+                    <article class="rule-card">
+                        <span class="math-label">Constante</span>
+                        <code class="rule-formula">d/dx(c) = 0</code>
+                        <p>Una cantidad fija no cambia. <code>d/dx(8) = 0</code></p>
+                    </article>
+                    <article class="rule-card">
+                        <span class="math-label">Potencia</span>
+                        <code class="rule-formula">d/dx(xⁿ) = n xⁿ⁻¹</code>
+                        <p>Baja el exponente y réstale uno. <code>d/dx(x⁵) = 5x⁴</code></p>
+                    </article>
+                    <article class="rule-card">
+                        <span class="math-label">Constante por función</span>
+                        <code class="rule-formula">d/dx(cu) = c u′</code>
+                        <p>Conserva el factor constante. <code>d/dx(4x³) = 12x²</code></p>
+                    </article>
+                    <article class="rule-card">
+                        <span class="math-label">Suma y resta</span>
+                        <code class="rule-formula">(u ± v)′ = u′ ± v′</code>
+                        <p>Deriva cada término. <code>d/dx(3x² − 4x + 7) = 6x − 4</code></p>
+                    </article>
+                    <article class="rule-card">
+                        <span class="math-label">Producto</span>
+                        <code class="rule-formula">(uv)′ = u′v + uv′</code>
+                        <p>Primera derivada por segunda, más primera por segunda derivada. <code>d/dx(x² sin x) = 2x sin x + x² cos x</code></p>
+                    </article>
+                    <article class="rule-card">
+                        <span class="math-label">Cociente</span>
+                        <code class="rule-formula">(u/v)′ = (u′v − uv′)/v²</code>
+                        <p>“Abajo por derivada de arriba, menos arriba por derivada de abajo”, sobre abajo al cuadrado. <code>v ≠ 0</code>.</p>
+                        <p>Ejemplo: <code>d/dx[(x² + 1)/(x + 1)] = [2x(x + 1) − (x² + 1)]/(x + 1)²</code>.</p>
+                    </article>
+                    <article class="rule-card">
+                        <span class="math-label">Cadena</span>
+                        <code class="rule-formula">[f(g(x))]′ = f′(g(x)) · g′(x)</code>
+                        <p>Para una función dentro de otra: deriva la de afuera y multiplica por la derivada de adentro. <code>d/dx(3x² + 1)⁴ = 24x(3x² + 1)³</code></p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="rule-group">
+                <h3>Exponenciales, logaritmos y trigonometría</h3>
+                <div class="rule-grid">
+                    <article class="rule-card">
+                        <span class="math-label">Exponencial natural</span>
+                        <code class="rule-formula">(eˣ)′ = eˣ</code>
+                        <p>La función <code>eˣ</code> es su propia derivada. Con una función interna: <code>(eᵘ)′ = eᵘu′</code>. Ejemplo: <code>(e²ˣ)′ = 2e²ˣ</code>.</p>
+                    </article>
+                    <article class="rule-card">
+                        <span class="math-label">Exponencial de base a</span>
+                        <code class="rule-formula">(aˣ)′ = aˣ ln(a)</code>
+                        <p>La base debe cumplir <code>a &gt; 0</code>. Ejemplo: <code>(2ˣ)′ = 2ˣ ln 2</code>.</p>
+                    </article>
+                    <article class="rule-card">
+                        <span class="math-label">Logaritmo natural</span>
+                        <code class="rule-formula">(ln x)′ = 1/x</code>
+                        <p>Se usa para <code>x &gt; 0</code>. Con cadena: <code>(ln u)′ = u′/u</code>. Ejemplo: <code>(ln(x² + 1))′ = 2x/(x² + 1)</code>.</p>
+                    </article>
+                    <article class="rule-card">
+                        <span class="math-label">Logaritmo base a</span>
+                        <code class="rule-formula">(logₐ x)′ = 1/[x ln(a)]</code>
+                        <p>Para <code>x &gt; 0</code>, <code>a &gt; 0</code> y <code>a ≠ 1</code>. Ejemplo: <code>(log₂ x)′ = 1/(x ln 2)</code>.</p>
+                    </article>
+                    <article class="rule-card">
+                        <span class="math-label">Seno y coseno</span>
+                        <code class="rule-formula">(sin x)′ = cos x<br>(cos x)′ = −sin x</code>
+                        <p>En cálculo, los ángulos se miden en radianes. Con cadena: <code>(sin 3x)′ = 3 cos 3x</code>.</p>
+                    </article>
+                    <article class="rule-card">
+                        <span class="math-label">Tangente</span>
+                        <code class="rule-formula">(tan x)′ = sec² x</code>
+                        <p>Recuerda que <code>sec x = 1/cos x</code>. Ejemplo: <code>(tan 2x)′ = 2 sec²(2x)</code>.</p>
+                    </article>
+                    <article class="rule-card">
+                        <span class="math-label">Otras trigonométricas</span>
+                        <code class="rule-formula">(sec x)′ = sec x tan x<br>(csc x)′ = −csc x cot x<br>(cot x)′ = −csc² x</code>
+                        <p>Son útiles cuando aparecen estas funciones. Ejemplo: <code>(sec 2x)′ = 2 sec(2x) tan(2x)</code>.</p>
+                    </article>
+                    <article class="rule-card">
+                        <span class="math-label">Trigonométricas inversas</span>
+                        <code class="rule-formula">(arcsin x)′ = 1/√(1 − x²)<br>(arccos x)′ = −1/√(1 − x²)<br>(arctan x)′ = 1/(1 + x²)</code>
+                        <p>Para <code>arcsin</code> y <code>arccos</code>, <code>|x| &lt; 1</code>. Ejemplo: <code>(arctan 2x)′ = 2/(1 + 4x²)</code>.</p>
+                    </article>
+                </div>
+            </div>
+
+            <aside class="note">
+                <span class="note-icon" aria-hidden="true">→</span>
+                <p><strong>Cómo elegir:</strong> suma de términos, usa suma/resta; factores multiplicándose, producto; una fracción, cociente; una expresión “dentro” de otra, cadena. A menudo se combinan varias reglas.</p>
+            </aside>
+        </section>
+
+        <section class="section vocabulary-section" aria-labelledby="vocab-title">
+            <div class="section-heading">
+                <p class="eyebrow">06 · En pocas palabras</p>
+                <h2 id="vocab-title">Vocabulario esencial</h2>
+            </div>
+            <dl class="vocabulary">
+                <div><dt>Límite</dt><dd>El valor al que se aproxima una cantidad cuando la entrada se acerca a cierto punto.</dd></div>
+                <div><dt>Pendiente</dt><dd>Una medida de inclinación: cuánto cambia <i>y</i> cuando cambia <i>x</i>.</dd></div>
+                <div><dt>Recta secante</dt><dd>Una línea que cruza una curva en dos puntos; ayuda a aproximar la pendiente de una tangente.</dd></div>
+                <div><dt>Recta tangente</dt><dd>La línea que representa la dirección de la curva justo en un punto.</dd></div>
+                <div><dt>Derivada</dt><dd>La tasa de cambio instantánea de una función, definida con la idea de límite.</dd></div>
+            </dl>
+        </section>
+
+        <section class="sources-section" id="fuentes">
+            <div class="sources-inner">
+                <p class="eyebrow">Para seguir investigando</p>
+                <h2>Fuentes y lecturas</h2>
+                <ul>
+                    <li><a href="https://mathshistory.st-andrews.ac.uk/HistTopics/The_rise_of_calculus/" target="_blank" rel="noopener noreferrer">MacTutor History of Mathematics Archive — “A history of the calculus”</a></li>
+                    <li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Newton/" target="_blank" rel="noopener noreferrer">MacTutor — Biografía de Isaac Newton</a></li>
+                    <li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Leibniz/" target="_blank" rel="noopener noreferrer">MacTutor — Biografía de Gottfried Wilhelm Leibniz</a></li>
+                    <li><a href="https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative" target="_blank" rel="noopener noreferrer">OpenStax, Calculus Volume 1 — Defining the Derivative</a></li>
+                    <li><a href="https://openstax.org/books/calculus-volume-1/pages/2-2-the-limit-of-a-function" target="_blank" rel="noopener noreferrer">OpenStax, Calculus Volume 1 — The Limit of a Function</a></li>
+                    <li><a href="https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules" target="_blank" rel="noopener noreferrer">OpenStax, Calculus Volume 1 — Differentiation Rules</a></li>
+                    <li><a href="https://openstax.org/books/calculus-volume-1/pages/3-5-derivatives-of-trigonometric-functions" target="_blank" rel="noopener noreferrer">OpenStax, Calculus Volume 1 — Derivatives of Trigonometric Functions</a></li>
+                    <li><a href="https://openstax.org/books/college-algebra-2e/pages/1-2-exponents-and-scientific-notation" target="_blank" rel="noopener noreferrer">OpenStax, College Algebra 2e — Exponents and Scientific Notation</a></li>
+                </ul>
+                <p class="source-note">Material introductorio redactado en español a partir de estas referencias. Las fuentes enlazadas permiten profundizar en el tema.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Cuaderno de cálculo <span aria-hidden="true">·</span> Aprender las matemáticas también es recorrer su historia.</p>
+        <a href="#inicio">Volver arriba ↑</a>
+    </footer>
+</body>
+</html>
